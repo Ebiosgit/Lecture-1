@@ -67,21 +67,47 @@ h1 {
 
 #lotto-numbers {
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.lotto-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.row-label {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    background: var(--btn-gradient-start);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.numbers-container {
+    display: flex;
+    gap: 12px;
     justify-content: center;
 }
 
 .number {
-    width: 70px;
-    height: 70px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     color: white;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 28px;
+    font-size: 20px;
     font-weight: bold;
-    box-shadow: 5px 5px 15px var(--shadow-dark), -5px -5px 15px var(--shadow-light);
+    box-shadow: 3px 3px 10px var(--shadow-dark), -3px -3px 10px var(--shadow-light);
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
 }
 

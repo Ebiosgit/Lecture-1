@@ -19,20 +19,38 @@ function getNumberColor(number) {
     return '#2196f3'; // Blue
 }
 
-function displayNumbers(numbers) {
+function displayNumbers(numbersArray) {
     lottoNumbersDiv.innerHTML = '';
-    for (const number of numbers) {
-        const numberDiv = document.createElement('div');
-        numberDiv.classList.add('number');
-        numberDiv.textContent = number;
-        numberDiv.style.backgroundColor = getNumberColor(number);
-        lottoNumbersDiv.appendChild(numberDiv);
+    for (let i = 0; i < numbersArray.length; i++) {
+        const rowDiv = document.createElement('div');
+        rowDiv.classList.add('lotto-row');
+
+        const labelDiv = document.createElement('div');
+        labelDiv.classList.add('row-label');
+        labelDiv.textContent = String.fromCharCode(65 + i);
+        rowDiv.appendChild(labelDiv);
+
+        const numbersContainer = document.createElement('div');
+        numbersContainer.classList.add('numbers-container');
+
+        for (const number of numbersArray[i]) {
+            const numberDiv = document.createElement('div');
+            numberDiv.classList.add('number');
+            numberDiv.textContent = number;
+            numberDiv.style.backgroundColor = getNumberColor(number);
+            numbersContainer.appendChild(numberDiv);
+        }
+        rowDiv.appendChild(numbersContainer);
+        lottoNumbersDiv.appendChild(rowDiv);
     }
 }
 
 function handleGenerateClick() {
-    const newNumbers = generateLottoNumbers();
-    displayNumbers(newNumbers);
+    const allNumbers = [];
+    for (let i = 0; i < 5; i++) {
+        allNumbers.push(generateLottoNumbers());
+    }
+    displayNumbers(allNumbers);
 }
 
 generateBtn.addEventListener('click', handleGenerateClick);
