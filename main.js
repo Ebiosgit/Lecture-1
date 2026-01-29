@@ -12,15 +12,17 @@ function generateLottoNumbers() {
 }
 
 function getNumberColor(number) {
-    if (number <= 10) return '#f44336'; // Red
-    if (number <= 20) return '#ff9800'; // Orange
-    if (number <= 30) return '#ffeb3b'; // Yellow
-    if (number <= 40) return '#4caf50'; // Green
-    return '#2196f3'; // Blue
+    if (number <= 10) return 'linear-gradient(135deg, #ff6b6b, #ee5a5a)';
+    if (number <= 20) return 'linear-gradient(135deg, #feca57, #ff9f43)';
+    if (number <= 30) return 'linear-gradient(135deg, #48dbfb, #0abde3)';
+    if (number <= 40) return 'linear-gradient(135deg, #1dd1a1, #10ac84)';
+    return 'linear-gradient(135deg, #a55eea, #8854d0)';
 }
 
 function displayNumbers(numbersArray) {
     lottoNumbersDiv.innerHTML = '';
+    let delay = 0;
+
     for (let i = 0; i < numbersArray.length; i++) {
         const rowDiv = document.createElement('div');
         rowDiv.classList.add('lotto-row');
@@ -33,12 +35,17 @@ function displayNumbers(numbersArray) {
         const numbersContainer = document.createElement('div');
         numbersContainer.classList.add('numbers-container');
 
-        for (const number of numbersArray[i]) {
+        for (let j = 0; j < numbersArray[i].length; j++) {
+            const number = numbersArray[i][j];
             const numberDiv = document.createElement('div');
             numberDiv.classList.add('number');
             numberDiv.textContent = number;
-            numberDiv.style.backgroundColor = getNumberColor(number);
+            numberDiv.style.background = getNumberColor(number);
+            numberDiv.style.opacity = '0';
+            numberDiv.style.animationDelay = `${delay}ms`;
+            numberDiv.classList.add('animate');
             numbersContainer.appendChild(numberDiv);
+            delay += 50;
         }
         rowDiv.appendChild(numbersContainer);
         lottoNumbersDiv.appendChild(rowDiv);
